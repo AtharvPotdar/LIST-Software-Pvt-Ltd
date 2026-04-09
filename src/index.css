@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@layer utilities {
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes marquee-reverse { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+  .custom-marquee { display: flex; width: max-content; animation: marquee 70s linear infinite; }
+  .custom-marquee-reverse { display: flex; width: max-content; animation: marquee-reverse 90s linear infinite; }
+
+  @keyframes flow-path {
+    0% { stroke-dashoffset: 1000; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .animate-flow-path { stroke-dasharray: 1000; animation: flow-path 15s linear infinite; }
+  .animate-flow-path-slow { stroke-dasharray: 1000; animation: flow-path 25s linear infinite; }
+  .animate-flow-path-fast { animation: flow-path 8s linear infinite; }
+  .animate-flow-path-reverse { stroke-dasharray: 1000; animation: flow-path 20s linear infinite reverse; }
+  .animate-flow-path-fast-reverse { animation: flow-path 10s linear infinite reverse; }
+
+  @keyframes morph-blob {
+    0%, 100% { border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%; }
+    34% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+    67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+  }
+  .animate-morph-blob { animation: morph-blob 15s ease-in-out infinite; }
+  
+  @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spin-y { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
+  .animate-spin-y { animation: spin-y 4s linear infinite; transform-style: preserve-3d; }
+  
+  @keyframes float-vertical { 0%, 100% { transform: translateY(0px) translateZ(60px); } 50% { transform: translateY(-20px) translateZ(60px); } }
+  .animate-float-vertical { animation: float-vertical 4s ease-in-out infinite; }
+  
+  @keyframes float-delayed { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(15px); } }
+  
+  @keyframes scanline {
+    0% { transform: translateY(-50px) rotateX(60deg) rotateZ(-45deg) translateZ(0px); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(150px) rotateX(60deg) rotateZ(-45deg) translateZ(0px); opacity: 0; }
+  }
+
+  @keyframes slide-up-fade {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .animate-slide-up-fade {
+    animation: slide-up-fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .glass-panel { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(226, 232, 240, 1); }
+
+  .perspective-container { perspective: 1200px; transform-style: preserve-3d; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; }
+  .iso-tilt { transform: rotateX(60deg) rotateZ(-45deg); }
+  .iso-pillar { transform: rotateX(60deg) rotateZ(-45deg); transform-style: preserve-3d; transition: all 0.5s ease;}
+  .iso-pillar:hover { transform: rotateX(60deg) rotateZ(-45deg) translateZ(20px); }
+  .rotate-x-90 { transform: rotateX(90deg); }
+
+  .form-input { background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; transition: all 0.3s ease; }
+  .form-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+}
+
